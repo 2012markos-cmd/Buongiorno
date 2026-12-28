@@ -1,0 +1,12 @@
+/* Tiene l'app sull'iPad: la mattina funziona anche senza Wi-Fi. */
+var CACHE='buongiorno-1';
+var FILE=["./", "dati.js", "audio.js", "app.js", "stile.css", "font.woff2", "manifest.webmanifest", "icone/icona-180.png", "icone/icona-192.png", "audio/musica/allegretto-k330.mp3", "audio/musica/allegro-k333.mp3", "audio/musica/allegro-k545.mp3", "audio/musica/andante-k545.mp3", "audio/musica/carillon-k331.mp3", "audio/musica/marcia-turca-k331.mp3", "audio/musica/rondo-k545.mp3", "audio/musica/tema-k331.mp3", "audio/voce/00.mp3", "audio/voce/01.mp3", "audio/voce/02.mp3", "audio/voce/03.mp3", "audio/voce/04.mp3", "audio/voce/05.mp3", "audio/voce/06.mp3", "audio/voce/07.mp3", "audio/voce/08.mp3", "audio/voce/09.mp3", "audio/voce/10.mp3", "audio/voce/11.mp3", "audio/voce/12.mp3", "audio/voce/13.mp3", "audio/voce/14.mp3", "audio/voce/15.mp3", "audio/voce/16.mp3", "audio/voce/17.mp3", "audio/voce/18.mp3", "audio/voce/19.mp3", "audio/voce/20.mp3", "audio/voce/21.mp3", "audio/voce/22.mp3", "audio/voce/23.mp3", "audio/voce/24.mp3", "audio/voce/25.mp3", "audio/voce/26.mp3", "audio/voce/27.mp3", "audio/voce/28.mp3", "audio/voce/29.mp3", "audio/voce/30.mp3", "audio/voce/31.mp3", "audio/voce/32.mp3", "audio/voce/33.mp3", "audio/voce/34.mp3", "audio/voce/35.mp3", "audio/voce/36.mp3", "audio/voce/37.mp3", "audio/voce/38.mp3", "audio/voce/39.mp3", "audio/voce/40.mp3", "audio/voce/41.mp3"];
+self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(FILE);}));});
+self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf('buongiorno-')===0&&x!==CACHE;}).map(function(x){return caches.delete(x);}));}).then(function(){return self.clients.claim();}));});
+self.addEventListener('fetch',function(e){
+  if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
+  var audio=/\.mp3$/.test(e.request.url);
+  function rete(){return fetch(e.request).then(function(r){if(r.status===200){var c=r.clone();e.waitUntil(caches.open(CACHE).then(function(k){return k.put(e.request,c);}));}return r;});}
+  function copia(){return caches.match(e.request,{ignoreSearch:true});}
+  e.respondWith(audio?copia().then(function(r){return r||rete();}):rete().catch(function(){return copia().then(function(r){return r||Response.error();});}));
+});

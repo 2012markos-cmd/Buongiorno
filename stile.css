@@ -1,0 +1,85 @@
+@font-face{font-family:Fredoka;src:url(font.woff2) format('woff2');font-weight:300 700;font-display:swap}
+:root{--alto:#2a2e6e;--basso:#e58a7b;--segno:#fff;--inchiostro:#23244f;--prato:#e2f1d2;--sole:#ffc93c;--bordo:#b9cfa3;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 20px/1.4 Fredoka,ui-rounded,system-ui,sans-serif;color:var(--inchiostro);background:var(--prato);-webkit-tap-highlight-color:transparent}
+body:not(.genitori){position:fixed;top:0;right:0;bottom:0;left:0;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #3f51c9;outline-offset:2px}
+h1,h2{font-weight:600;line-height:1.1;text-wrap:balance}
+#app{height:100%;display:flex;flex-direction:column}
+.cielo{flex:none;position:relative;background:linear-gradient(var(--alto),var(--basso));color:var(--segno);padding:max(20px,env(safe-area-inset-top)) 32px 0}
+.cielo header{display:flex;justify-content:space-between;align-items:flex-start;position:absolute;left:32px;right:32px;top:max(24px,env(safe-area-inset-top));z-index:1}
+.cielo h1{font-size:56px}
+.orologio{font-size:84px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.arco{display:block;width:100%;max-height:52vh;margin-top:36px;overflow:visible}
+.via{fill:none;stroke:var(--segno);stroke-width:5;stroke-dasharray:1 14;stroke-linecap:round;opacity:.75}
+.disco{fill:var(--sole)}.alone{fill:var(--sole);opacity:.35}
+#sole{transition:transform .5s linear}
+.tappa{fill:#fff}.tappa.ok{fill:var(--sole)}.qui .tappa{stroke:var(--inchiostro);stroke-width:5}
+.emo{font-size:29px;text-anchor:middle}
+.ore{font-size:22px;font-weight:500;text-anchor:middle;fill:var(--segno)}
+.qui .ore{font-weight:700}
+.terra{flex:1;min-height:0;background:var(--prato);padding:28px 32px max(28px,env(safe-area-inset-bottom));position:relative}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.terra h2{font-size:46px}
+.conto{font-size:38px;font-weight:500;margin-top:14px;font-variant-numeric:tabular-nums}
+.conto.presto{background:var(--sole);border-radius:14px;padding:4px 16px;display:inline-block;margin-left:-4px}
+.poi,.nota{margin-top:10px;font-size:20px}
+.sopra{font-weight:500}.grande{font-size:38px;font-weight:600;line-height:1.15;margin:4px 0}
+.azioni{display:flex;flex-direction:column;gap:12px}
+.primo{background:var(--inchiostro);color:#fff;font-weight:600;font-size:25px;min-height:76px;border-radius:22px;padding:10px 24px}
+.primo:active{transform:scale(.98)}
+.primo:disabled,.secondo:disabled{opacity:.4}
+.secondo{min-height:58px;border-radius:22px;border:2px solid var(--inchiostro);font-weight:500}
+.cosa{display:flex;align-items:center;gap:16px;background:#fff;border-radius:18px;min-height:62px;padding:8px 18px;font-size:24px;font-weight:500;text-align:left}
+.cosa i{flex:none;width:38px;height:38px;border-radius:50%;border:3px solid var(--inchiostro);display:grid;place-items:center;font-style:normal;font-weight:700}
+.cosa.si i{background:var(--sole)}
+.premio{font-size:30px;font-weight:600;min-height:76px;display:flex;align-items:center;justify-content:center}
+.stelle{font-size:52px;display:flex;flex-wrap:wrap;gap:4px}.stelle .no{filter:grayscale(1);opacity:.3}
+.tieni{position:relative;overflow:hidden;border-radius:16px;min-height:48px;padding:8px 16px;font-weight:500;color:inherit;border:2px solid currentColor;touch-action:none}
+.tieni small{font-size:15px;font-weight:400}
+.tieni::before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:currentColor;opacity:.3;transform:scaleX(0);transform-origin:left}
+.tieni.giu::before{transform:scaleX(1);transition:transform 1.2s linear}
+body.notte{background:#000}
+.buio{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#8d6a4a;background:#000;text-align:center;padding:24px}
+.buio .orologio{font-size:min(30vw,230px);font-weight:400}
+.buio .tieni{margin-top:36px}
+.spia.male{color:#ff9d5c;font-weight:600}
+#avviso{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--inchiostro);color:#fff;border-radius:16px;padding:14px 22px;transition:transform .25s;max-width:90vw;z-index:5;visibility:hidden}
+#avviso.su{transform:translate(-50%,0);visibility:visible}
+
+body.genitori{background:#f4f6fb;font-size:18px}
+.genitori #app{height:auto;display:block}
+.imp{max-width:820px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 24px 100px}
+.imp header{display:flex;justify-content:space-between;align-items:center}
+.imp h1{font-size:36px}.imp h2{font-size:25px;margin:40px 0 12px}
+.imp .primo{min-height:52px;font-size:20px}
+.imp .nota{margin:0 0 12px;font-size:17px;max-width:62ch}
+.campo{display:block;margin-top:14px;min-width:0}.campo span{display:block;font-weight:500;margin-bottom:4px}
+.imp input,.imp select,.imp textarea{width:100%;min-height:48px;border:1.5px solid #aab2cf;border-radius:12px;background:#fff;padding:10px 12px;-webkit-appearance:none;appearance:none}
+.imp select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2323244f' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:38px}
+.imp input[type=range]{-webkit-appearance:auto;appearance:auto;padding:0;border:0;background:none;accent-color:#3f51c9}
+.imp textarea{resize:vertical;display:block}
+.griglia{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 16px}
+.giorni{display:flex;flex-wrap:wrap;gap:8px}
+.giorni button{min-width:64px;min-height:48px;border-radius:12px;border:1.5px solid #aab2cf;background:#fff}
+.giorni button[aria-pressed=true]{background:var(--inchiostro);border-color:var(--inchiostro);color:#fff;font-weight:600}
+.fase{background:#fff;border-radius:18px;margin-bottom:10px}
+.testa{display:flex;align-items:center;gap:18px;width:100%;min-height:64px;padding:10px 20px;text-align:left}
+.testa b{font-weight:600;font-size:23px;width:62px;font-variant-numeric:tabular-nums}.testa span{flex:1}.testa em{font-style:normal;color:#3f51c9;font-weight:500}
+.corpo{padding:0 20px 20px;border-top:1.5px solid #e4e8f3}
+.riga{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.riga button,.file{border:1.5px solid #aab2cf;border-radius:12px;background:#fff;min-height:44px;padding:8px 16px;font-weight:500}
+.file{position:relative;overflow:hidden;display:inline-flex;align-items:center;cursor:pointer}.file input{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0}
+.chi{font-size:16px;color:#4d5380}.mia span{flex:1}
+.riga .via-fase{color:#a32638;border-color:#dba3ab}
+
+@media (orientation:portrait),(max-width:760px){
+ .due{grid-template-columns:1fr;align-content:center;gap:26px}
+ .arco{margin-top:110px}
+}
+@media (orientation:landscape) and (max-height:700px){.arco{max-height:42vh}.orologio{font-size:60px}.terra h2{font-size:36px}.conto{font-size:30px}.primo{min-height:60px}.cosa{min-height:52px;font-size:21px}}
+@media (max-width:560px){.cielo,.terra{padding-left:18px;padding-right:18px}.cielo header{left:18px;right:18px}.orologio{font-size:56px}.cielo h1{font-size:38px}.terra h2,.grande{font-size:30px}.ore{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}.tieni.giu::before{transition-duration:1.2s!important}}
